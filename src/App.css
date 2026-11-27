@@ -1,0 +1,2603 @@
+
+/* ==============================
+   1. MAIN LAYOUT
+============================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.hero {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hero-container {
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 24px 5%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   2. NAVBAR
+============================== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  z-index: 20;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: #ffffff;
+  box-shadow: 0 4px 24px #0000000d;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(15px, 3vw, 45px);
+}
+
+.nav-item {
+  font-size: 13px;
+  font-weight: 500;
+  cursor: default;
+  transition: color 0.3s;
+}
+
+.talk-btn,
+.collaborate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #181818;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px #00000020;
+}
+
+/* ==============================
+   3. HERO CONTENT
+============================== */
+
+.hero-content {
+  position: relative;
+  flex: 1;
+  min-height: 680px;
+  isolation: isolate;
+}
+
+/* ==============================
+   4. LARGE NAME
+============================== */
+
+.hero-name {
+  position: absolute;
+  top: clamp(10px, 15vh, 200px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  margin: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+
+  font-size: clamp(50px, 7.5vw, 110px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  line-height: 0.1;
+
+  white-space: nowrap;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.name-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #222;
+}
+
+.name-filled {
+  color: #181818;
+}
+
+/* ==============================
+   5. PORTRAIT
+============================== */
+
+.portrait-position {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(56%, 570px);
+  height: 82%;
+  max-height: 750px;
+  z-index: 2;
+}
+
+.portrait-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.portrait-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.portrait-gray {
+  filter: grayscale(100%);
+}
+
+.portrait-color {
+  filter: none;
+}
+
+/* ==============================
+   6. INTRODUCTION
+============================== */
+
+.hero-intro {
+  position: absolute;
+  left: 2%;
+  bottom: 21%;
+  width: 245px;
+  z-index: 5;
+}
+
+.hero-intro h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.hero-intro p {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+/* ==============================
+   7. SOCIAL LINKS
+============================== */
+
+.social-links {
+  position: absolute;
+  right: 2%;
+  bottom: 18%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 5;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 135px;
+  padding: 11px 16px;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 30px;
+  background: #fffffff0;
+  color: #444;
+
+  font-size: 12px;
+  transition: all 0.3s;
+}
+
+a.social-link:hover {
+  background: #181818;
+  border-color: #181818;
+  color: white;
+  transform: translateX(-5px);
+}
+
+.social-placeholder {
+  opacity: 0.7;
+}
+
+/* ==============================
+   8. SCROLL INDICATOR
+============================== */
+
+.scroll-indicator {
+  position: absolute;
+  left: 2%;
+  bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777;
+  z-index: 5;
+}
+
+.scroll-line {
+  width: 55px;
+  height: 1px;
+  background: #999;
+}
+
+/* ==============================
+   9. TABLET
+============================== */
+
+@media (max-width: 1024px) {
+  .hero-container {
+    padding: 20px 4%;
+  }
+
+  .hero-name {
+    font-size: clamp(45px, 7.4vw, 85px);
+  }
+
+  .portrait-position {
+    width: 65%;
+  }
+
+  .hero-intro {
+    width: 200px;
+    bottom: 14%;
+  }
+
+  .social-links {
+    bottom: 12%;
+  }
+}
+
+/* ==============================
+   10. MOBILE
+============================== */
+
+@media (max-width: 700px) {
+  .hero-container {
+    padding: 20px;
+    min-height: 100svh;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .availability {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .talk-btn {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-item {
+    font-size: 11px;
+  }
+
+  .hero-content {
+    min-height: 680px;
+  }
+
+  .hero-name {
+    top: 80px;
+    font-size: clamp(24px, 6.5vw, 45px);
+    letter-spacing: -0.06em;
+  }
+
+  .name-outline {
+    -webkit-text-stroke: 1px #222;
+  }
+
+  .portrait-position {
+    width: 100%;
+    height: 60%;
+    bottom: 145px;
+  }
+
+  .hero-intro {
+    width: 55%;
+    left: 0;
+    bottom: 85px;
+  }
+
+  .hero-intro h2 {
+    font-size: 18px;
+  }
+
+  .hero-intro p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .collaborate-btn {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+
+  .social-links {
+    right: 0;
+    bottom: 85px;
+    gap: 7px;
+  }
+
+  .social-link {
+    min-width: auto;
+    padding: 10px;
+  }
+
+  .social-link span {
+    display: none;
+  }
+
+  .scroll-indicator {
+    left: 0;
+    bottom: 22px;
+  }
+}
+
+/* Touch devices show the full-color portrait */
+@media (hover: none) {
+  .portrait-gray {
+    filter: none;
+  }
+}
+
+
+.social-link strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.social-link:hover {
+  transition: all 0.3s ease;
+}
+
+
+
+/* MAGNETIC + PROGRESS BUTTON */
+
+.magnetic-social-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 195px;
+  height: 54px;
+  padding: 0 18px;
+
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  color: #666;
+
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Progress fill */
+.magnetic-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+
+  width: 0%;
+  height: 100%;
+
+ background: #555555;
+  border-radius: inherit;
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+/* Icon and label */
+.magnetic-button-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-size: 13px;
+}
+
+.magnetic-button-content strong {
+  min-width: 22px;
+  font-weight: 800;
+}
+
+/* Percentage */
+.magnetic-percentage {
+  position: relative;
+  z-index: 1;
+  min-width: 36px;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hover */
+.magnetic-social-button:hover {
+  color: white;
+  border-color: #181818;
+  box-shadow: 0 10px 30px #00000018;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .magnetic-social-button {
+    width: 150px;
+    height: 46px;
+    padding: 0 12px;
+  }
+
+  .magnetic-button-content {
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .magnetic-percentage {
+    font-size: 11px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-social-button {
+    transition: none;
+  }
+}
+
+/* NEW CLEAN LOADING STYLE */
+
+.magnetic-social-button {
+  position: relative;
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #dddddd;
+  overflow: hidden;
+}
+
+/* Keep text dark and readable */
+.magnetic-social-button:hover {
+  background: #ffffff;
+  color: #111111;
+  border-color: #222222;
+}
+
+/* Loading track at bottom */
+.magnetic-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #eeeeee;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Black loading bar */
+.magnetic-progress-bar {
+  display: block;
+  height: 100%;
+  background: #171717;
+  border-radius: 999px;
+}
+
+/* Percentage display */
+.magnetic-percentage {
+  position: relative;
+  z-index: 3;
+  min-width: 42px;
+  text-align: right;
+
+  color: #111111;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Social name */
+.magnetic-button-content {
+  position: relative;
+  z-index: 3;
+  color: #222222;
+}
+
+/* Slightly larger button */
+.magnetic-social-button {
+  width: 205px;
+  height: 58px;
+}
+
+
+/* FULL BUTTON FILL ANIMATION */
+
+.magnetic-social-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #dddddd;
+  border-radius: 999px;
+}
+
+/* Filling bar */
+.magnetic-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 0%;
+  height: 100%;
+
+  background: #181818;
+  border-radius: 0;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Text remains above the fill */
+.magnetic-button-content {
+  position: relative;
+  z-index: 2;
+  color: #222222;
+}
+
+/* Change text color when button is loading */
+.magnetic-social-button:hover .magnetic-button-content {
+  color: #ffffff;
+}
+
+/* White background for percentage */
+.magnetic-percentage {
+  position: relative;
+  z-index: 3;
+
+  min-width: 48px;
+  padding: 7px 5px;
+  border-radius: 999px;
+
+  background: #ffffff;
+  color: #181818;
+
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep text readable */
+.magnetic-social-button:hover {
+  border-color: #181818;
+}
+
+/* Remove previous bottom loading line */
+.magnetic-progress-track {
+  display: none;
+}
+
+/* KEEP THE BUTTON LABEL VISIBLE */
+
+.magnetic-social-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #ffffff;
+  color: #181818;
+}
+
+/* Black loading fill */
+.magnetic-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+
+  background: #2563EB;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Normal text */
+.magnetic-button-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #181818;
+  white-space: nowrap;
+}
+
+/* White text that appears over the fill */
+.magnetic-text-overlay {
+  position: absolute;
+  z-index: 2;
+
+  left: 18px;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* Prevent old hover rules from hiding text */
+.magnetic-social-button:hover .magnetic-button-content {
+  color: #181818;
+}
+
+.magnetic-social-button:hover .magnetic-text-overlay {
+  color: #ffffff;
+}
+
+/* Percentage remains visible */
+.magnetic-percentage {
+  position: relative;
+  z-index: 3;
+
+  background: #ffffff;
+  color: #181818;
+
+  padding: 7px 6px;
+  border-radius: 999px;
+
+  min-width: 48px;
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.magnetic-social-button:hover {
+  border-color: #2563EB;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+}
+
+/* NORMAL BUTTON TEXT — DARK */
+
+.magnetic-button-content {
+  color: #181818;
+}
+
+/* WHITE TEXT OVER THE COLORED FILL */
+
+.magnetic-text-overlay {
+  color: #ffffff;
+}
+
+/* PROGRESS FILL — BLUE */
+
+.magnetic-progress-fill {
+  background: #2563eb;
+}
+
+/* PERCENTAGE — ALWAYS VISIBLE */
+
+.magnetic-percentage {
+  background: #ffffff;
+  color: #181818;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 999px;
+}
+
+/* BLUE BORDER WHEN HOVERED */
+
+.magnetic-social-button:hover {
+  border-color: #2563eb;
+}
+
+
+/* Full-width colored social progress fill */
+.magnetic-social-button .magnetic-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  border-radius: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+/* Normal dark icon and label */
+.magnetic-social-button .magnetic-button-content {
+  position: relative;
+  z-index: 1;
+  color: #181818;
+}
+
+/* White icon and label over colored fill */
+.magnetic-social-button .magnetic-text-overlay {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  z-index: 2;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* Keep percentage above colored fill */
+.magnetic-social-button .magnetic-percentage {
+  position: relative;
+  z-index: 3;
+  background: #ffffff;
+  color: #181818;
+  border-radius: 999px;
+}
+
+
+/* ==============================
+   LET'S TALK CONTACT PANEL
+============================== */
+
+.contact-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 15, 15, 0.48);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.contact-panel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #181818;
+  border: 1px solid #eeeeee;
+  border-radius: 24px;
+  padding: 32px 38px;
+  box-shadow: 0 25px 90px rgba(0,0,0,0.18);
+}
+
+.contact-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 45px;
+}
+
+.contact-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #444444;
+}
+
+.contact-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.contact-close-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #181818;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.contact-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #888888;
+}
+
+.contact-panel h2 {
+  font-size: clamp(32px, 5vw, 49px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.07;
+  margin: 20px 0;
+}
+
+.contact-panel h2 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #181818;
+}
+
+.contact-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #777777;
+  max-width: 390px;
+  margin: 0 0 30px;
+}
+
+.contact-main-button {
+  background: #181818;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.contact-main-button span {
+  flex: 1;
+}
+
+.contact-main-button:hover {
+  transform: translateY(-3px);
+  background: #333333;
+}
+
+.contact-social-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.contact-social-buttons a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 999px;
+  background: #f5f5f5;
+  color: #181818;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.contact-social-buttons a:hover {
+  background: #eaeaea;
+}
+
+.contact-panel-footer {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #999999;
+}
+
+@media (max-width: 600px) {
+  .contact-panel {
+    padding: 25px 22px;
+    border-radius: 20px;
+  }
+
+  .contact-panel-top {
+    margin-bottom: 28px;
+  }
+
+  .contact-panel h2 {
+    letter-spacing: -1px;
+  }
+
+  .contact-panel-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-main-button,
+  .contact-social-buttons a {
+    transition: none;
+  }
+}
+
+
+/* CONTACT PANEL SOCIAL BUTTONS */
+
+.contact-social-section {
+  margin-top: 24px;
+}
+
+.contact-social-label {
+  margin: 0 0 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #999999;
+}
+
+/* Two equal buttons */
+.contact-social-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Override older contact link styles */
+.contact-social-buttons .magnetic-social-button {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 18px;
+  margin: 0;
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #dddddd;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Full colored progress fill */
+.contact-social-buttons .magnetic-progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep icons and labels above the fill */
+.contact-social-buttons .magnetic-button-content,
+.contact-social-buttons .magnetic-percentage {
+  position: relative;
+  z-index: 1;
+}
+
+/* White text revealed by progress */
+.contact-social-buttons .magnetic-text-overlay {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* Progress percentage */
+.contact-social-buttons .magnetic-percentage {
+  margin-left: auto;
+}
+
+/* Responsive layout */
+@media (max-width: 480px) {
+  .contact-social-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-social-buttons .magnetic-social-button {
+    height: 50px;
+  }
+}
+
+
+/* =================================
+   CONTACT PANEL SOCIAL BUTTON SIZE
+   ================================= */
+
+.contact-social-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  width: 100%;
+}
+
+.contact-social-buttons a {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 44px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+
+/* ======================================
+   WORK EXPERIENCE - FULL SCREEN TERMINAL
+   ====================================== */
+
+.work-experience {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 8vh 8vw;
+  box-sizing: border-box;
+  background: #101113;
+  color: #f5f5f5;
+}
+
+.work-exit {
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #111;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.work-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #85e9a6;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.work-intro h1 {
+  margin: 24px 0;
+  font-size: clamp(36px, 6vw, 84px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.work-intro h1 span {
+  color: #85e9a6;
+}
+
+.work-intro > p:last-child {
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+.work-console {
+  max-width: 950px;
+  margin-top: 42px;
+  background: #08090b;
+  border: 1px solid #34363b;
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: Consolas, monospace;
+}
+
+.work-console-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #34363b;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.work-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.work-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.work-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.work-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.work-console-output {
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.work-console-output p {
+  margin: 0 0 12px;
+  color: #cbd5d1;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.work-command-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #34363b;
+  padding: 15px 20px;
+}
+
+.work-command-row span {
+  color: #85e9a6;
+}
+
+.work-command-row input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font: 14px Consolas, monospace;
+}
+
+.work-command-row button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #85e9a6;
+  color: #101113;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.work-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.work-shortcuts span {
+  color: #999;
+  font-size: 11px;
+  margin-right: 8px;
+}
+
+.work-shortcuts button {
+  padding: 10px 17px;
+  border: 1px solid #505050;
+  border-radius: 999px;
+  background: transparent;
+  color: #e2e2e2;
+  cursor: pointer;
+}
+
+.work-shortcuts button:hover {
+  color: #85e9a6;
+  border-color: #85e9a6;
+}
+
+.work-note {
+  margin-top: 20px;
+  color: #777;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .work-experience {
+    padding: 90px 20px 30px;
+  }
+
+  .work-console-output {
+    min-height: 160px;
+  }
+
+  .work-shortcuts span {
+    width: 100%;
+  }
+}
+/* Work navigation button styling */
+.nav-links button.nav-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+/* Make Work identical to other Navbar items */
+
+.nav-links button.nav-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: inherit;
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* Work Terminal - Popup appearance */
+
+.work-experience {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+
+  width: min(850px, calc(100% - 32px));
+  height: auto;
+  max-height: 90dvh;
+
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+
+  transform: translate(-50%, -50%);
+  overflow-y: auto;
+
+  padding: 35px;
+  background: #101113;
+  border: 1px solid #33363c;
+  border-radius: 24px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+}
+
+
+/* FINAL WORK POPUP CENTER FIX */
+
+.work-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.work-backdrop .work-experience {
+  position: relative;
+
+  inset: auto;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+
+  transform: none;
+
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  max-height: 90dvh;
+
+  margin: 0;
+  padding: 35px;
+
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background: #101113;
+  color: white;
+
+  border-radius: 24px;
+  border: 1px solid #33363c;
+  box-shadow: 0 30px 100px rgba(0,0,0,0.35);
+}
+
+.work-backdrop .work-exit {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+@media (max-width: 600px) {
+  .work-backdrop {
+    padding: 12px;
+  }
+
+  .work-backdrop .work-experience {
+    padding: 70px 20px 25px;
+    max-height: 94dvh;
+  }
+}
+
+/* WORK TERMINAL - NO PANEL SCROLLING */
+
+.work-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Fixed centered panel */
+.work-backdrop .work-experience {
+  position: relative;
+  inset: auto;
+
+  width: min(850px, 100%);
+  height: min(650px, calc(100dvh - 32px));
+  max-height: none;
+
+  padding: 28px 32px;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Smaller heading to save space */
+.work-backdrop .work-intro h1 {
+  font-size: clamp(26px, 3.5vw, 46px);
+  line-height: 1.05;
+  margin: 12px 0;
+}
+
+/* Compact terminal */
+.work-backdrop .work-console {
+  margin-top: 8px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Only command history can scroll */
+.work-backdrop .work-console-output {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Keep command input visible */
+.work-backdrop .work-command-row {
+  flex-shrink: 0;
+}
+
+/* Prevent shortcut area from shrinking */
+.work-backdrop .work-shortcuts,
+.work-backdrop .work-note {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .work-backdrop .work-experience {
+    width: 100%;
+    height: min(620px, calc(100dvh - 24px));
+    padding: 58px 18px 18px;
+    gap: 10px;
+  }
+
+  .work-backdrop .work-intro h1 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .work-backdrop .work-console-output {
+    padding: 12px;
+  }
+
+  .work-backdrop .work-shortcuts {
+    gap: 6px;
+  }
+
+  .work-backdrop .work-shortcuts button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   WORK PANEL - LOADING AND SHOWCASE
+   ======================================== */
+
+/* Keep the outer panel centered and fixed */
+.work-backdrop .work-experience {
+  width: min(850px, 100%);
+  height: min(650px, calc(100dvh - 32px));
+  max-height: none;
+  padding: 28px 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each stage stays within the panel */
+.work-stage-content,
+.work-showcase-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.work-stage-content .work-intro h1 {
+  font-size: clamp(26px, 3.5vw, 46px);
+  margin: 12px 0;
+}
+
+.work-stage-content .work-console {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+}
+
+.work-stage-content .work-console-output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.work-stage-content .work-shortcuts {
+  flex-shrink: 0;
+}
+
+/* LOADING SCREEN */
+
+.work-loading-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.work-loading-stage > svg {
+  color: #85e9a6;
+}
+
+.work-loading-stage h2 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 18px 0;
+}
+
+.work-loading-logs {
+  min-height: 100px;
+  margin: 10px 0 25px;
+  text-align: left;
+  color: #a5e9b9;
+  font: 12px Consolas, monospace;
+}
+
+.work-loading-logs p {
+  margin: 10px 0;
+}
+
+.work-progress-track {
+  width: min(460px, 100%);
+  height: 7px;
+  background: #34363b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.work-progress-fill {
+  height: 100%;
+  background: #85e9a6;
+  border-radius: 999px;
+}
+
+.work-progress-info {
+  display: flex;
+  justify-content: space-between;
+  width: min(460px, 100%);
+  margin-top: 14px;
+  color: #b6b6b6;
+  font: 11px Consolas, monospace;
+}
+
+/* WHITE PROJECT SHOWCASE */
+
+.work-backdrop .work-stage-projects {
+  background: #ffffff;
+  color: #181818;
+}
+
+.work-showcase-heading {
+  flex-shrink: 0;
+  margin-bottom: 20px;
+  padding-right: 45px;
+}
+
+.work-showcase-heading p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888888;
+}
+
+.work-showcase-heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.work-showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+}
+
+.work-showcase-sidebar {
+  min-width: 0;
+}
+
+.work-mini-terminal {
+  padding: 16px;
+  background: #141517;
+  color: #a8e9b9;
+  border-radius: 12px;
+  font: 11px Consolas, monospace;
+}
+
+.work-mini-terminal p {
+  margin-bottom: 0;
+  color: #c9c9c9;
+}
+
+.work-project-label {
+  margin: 24px 0 12px;
+  font-size: 10px;
+  color: #999999;
+  letter-spacing: 1.5px;
+}
+
+.work-project-choice {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 13px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #181818;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.work-project-choice.active {
+  background: #181818;
+  color: #ffffff;
+}
+
+.work-project-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.work-project-preview > p:first-child {
+  margin: 0;
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.work-project-preview h3 {
+  font-size: clamp(19px, 2vw, 27px);
+  margin: 8px 0;
+  line-height: 1.15;
+}
+
+.work-project-preview > p {
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.work-project-tech {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.work-project-tech span {
+  padding: 6px 10px;
+  border: 1px solid #dddddd;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.work-project-image {
+  flex: 1;
+  min-height: 90px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.work-project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.work-image-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #888888;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.work-project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.work-project-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.work-project-arrows button {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #dddddd;
+  background: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.work-project-footer a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #181818;
+  text-decoration: none;
+}
+
+.work-back-terminal {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 12px;
+  border: none;
+  background: none;
+  color: #666666;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* Close button works on both backgrounds */
+.work-stage-projects .work-exit {
+  background: #f2f2f2;
+  color: #181818;
+}
+
+/* Compact mobile layout */
+@media (max-width: 600px) {
+  .work-backdrop .work-experience {
+    height: calc(100dvh - 24px);
+    padding: 62px 16px 16px;
+    gap: 8px;
+  }
+
+  .work-showcase-heading {
+    margin-bottom: 12px;
+  }
+
+  .work-showcase-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .work-mini-terminal,
+  .work-project-label {
+    display: none;
+  }
+
+  .work-showcase-sidebar {
+    display: flex;
+    gap: 6px;
+  }
+
+  .work-project-choice {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 10px;
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+
+  .work-project-preview h3 {
+    font-size: 21px;
+  }
+
+  .work-project-image {
+    min-height: 80px;
+  }
+}
+
+/* ======================================
+   WORK TERMINAL - LAPTOP ILLUSTRATION
+   ====================================== */
+
+/* Heading left, laptop right */
+.work-stage-content .work-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.work-hero-layout .work-intro {
+  min-width: 0;
+}
+
+.work-hero-layout .work-intro h1 {
+  font-size: clamp(25px, 3vw, 42px);
+  line-height: 1.1;
+}
+
+/* Animation area */
+.orbit-scene {
+  position: relative;
+  width: 100%;
+  max-width: 245px;
+  height: 160px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+/* Fixed laptop position */
+.orbit-laptop {
+  position: absolute;
+  width: 130px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Laptop screen */
+.orbit-laptop-screen {
+  height: 85px;
+  border: 3px solid #65e5a4;
+  border-radius: 7px;
+  background: #071a1b;
+  box-shadow: 0 0 18px rgba(101, 229, 164, 0.22);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: Consolas, monospace;
+}
+
+.orbit-code-label {
+  color: #7eaaa1;
+  font-size: 7px;
+}
+
+.orbit-code-text {
+  color: #86efac;
+  font-size: 10px;
+  margin-top: 7px;
+  white-space: nowrap;
+}
+
+.orbit-code-cursor {
+  color: #86efac;
+  font-size: 12px;
+}
+
+/* Laptop keyboard */
+.orbit-laptop-base {
+  width: 150px;
+  height: 9px;
+  margin-left: -10px;
+  background: #1b4850;
+  border: 1px solid #65e5a4;
+  border-radius: 2px 2px 10px 10px;
+}
+
+/* Social icon circles */
+.orbit-icon {
+  position: absolute;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #65e5a4;
+  border-radius: 50%;
+
+  background: #142326;
+  color: #a5f3c9;
+  box-shadow: 0 0 12px rgba(101, 229, 164, 0.12);
+}
+
+/* Icon positions */
+.orbit-icon-github {
+  top: 7px;
+  left: 15px;
+}
+
+.orbit-icon-instagram {
+  top: 9px;
+  right: 11px;
+}
+
+.orbit-icon-linkedin {
+  bottom: 8px;
+  right: 35px;
+}
+
+/* Hide illustration on small mobile screens */
+@media (max-width: 600px) {
+  .work-stage-content .work-hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit-scene {
+    display: none;
+  }
+}
+.workspace-typing {
+  color: white;
+  font-weight: 900;
+  font-size: clamp(20px, 3vw, 42px);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.workspace-cursor {
+  color: #00ff66;
+  animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+/* ======================================
+   NEON WORKSPACE - LAYOUT FIX
+====================================== */
+
+/* Use one full-width column */
+.work-stage-content .work-hero-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+/* Full-width introduction section */
+.work-stage-content .work-intro {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Large laptop area */
+.work-stage-content .orbit-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  min-height: 0;
+
+  margin: 10px auto 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Laptop sizing */
+.work-stage-content .neon-laptop-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  transform: none;
+}
+
+.work-stage-content .neon-laptop-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Coding animation behind the laptop */
+.work-stage-content .floating-code-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Hide previous orbit icons in workspace */
+.work-stage-content .orbit-icon {
+  display: none;
+}
+
+/* Keep terminal separate from laptop */
+.work-stage-content .work-console {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* Allow the content area to scroll */
+.work-stage-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Responsive laptop */
+@media (max-width: 768px) {
+  .work-stage-content .orbit-scene {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .work-stage-content .neon-laptop-container {
+    max-width: 100%;
+  }
+}
+/* ======================================
+   FLOATING CODE - BOTTOM TO TOP
+====================================== */
+
+.work-stage-content .floating-code {
+  position: absolute;
+  bottom: -45px;
+
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: rgba(0, 255, 90, 0.8);
+  white-space: nowrap;
+  width: max-content;
+
+  text-shadow: 0 0 10px rgba(0, 255, 70, 0.6);
+
+  animation-name: workspaceCodeRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes workspaceCodeRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  85% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-550px);
+    opacity: 0;
+  }
+}
+/* Hide the duplicate heading outside laptop */
+.work-stage-content .work-intro > h1 {
+  display: none;
+}
+
+/* Hide duplicate subtitle outside laptop */
+.work-stage-content .work-intro > p:not(.work-kicker) {
+  display: none;
+}
+
+/* =====================================
+   WORKSPACE TERMINAL FIX
+   Keep the laptop design unchanged
+===================================== */
+
+/* Allow terminal to use its natural height */
+.work-stage-content .work-console {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 320px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+/* Terminal header */
+.work-stage-content .work-console-top {
+  flex: 0 0 auto;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+}
+
+/* Terminal output - scrollable */
+.work-stage-content .work-console-output {
+  flex: 1 1 auto;
+  min-height: 150px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Command input row */
+.work-stage-content .work-command-row {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 60px;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+/* Input field */
+.work-stage-content .work-command-row input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  font-size: 15px;
+  color: #ffffff;
+  background: transparent;
+  outline: none;
+}
+
+/* Keep RUN button visible */
+.work-stage-content .work-command-row button {
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+/* Keep quick commands visible */
+.work-stage-content .work-shortcuts {
+  flex: 0 0 auto;
+  min-height: 55px;
+}
+
+/* Scroll workspace if content is taller than popup */
+.work-stage-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+/* ======================================
+   WORKSPACE - NO SCROLL RESPONSIVE FIX
+   ====================================== */
+
+/* Fit workspace content inside popup */
+.work-backdrop .work-stage-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Laptop + heading section */
+.work-stage-content .work-hero-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  gap: 0;
+}
+
+/* Keep the header compact */
+.work-stage-content .work-kicker {
+  margin: 0 0 6px;
+}
+
+/* Laptop area: smaller height */
+.work-stage-content .orbit-scene {
+  display: flex;
+  position: relative;
+  width: 100%;
+  max-width: 630px;
+  height: clamp(150px, 32vh, 290px);
+  min-height: 0;
+  margin: 0 auto 6px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Resize laptop without distortion */
+.work-stage-content .neon-laptop-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 630px;
+  height: 100%;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.work-stage-content .neon-laptop-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Terminal uses remaining popup space */
+.work-stage-content .work-console {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 155px;
+  max-height: none;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+/* Terminal top bar */
+.work-stage-content .work-console-top {
+  flex: 0 0 34px;
+  min-height: 34px;
+}
+
+/* Command history */
+.work-stage-content .work-console-output {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* Input row always visible */
+.work-stage-content .work-command-row {
+  display: flex;
+  flex: 0 0 46px;
+  min-height: 46px;
+  align-items: center;
+  padding: 5px 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.work-stage-content .work-command-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.work-stage-content .work-command-row button {
+  flex-shrink: 0;
+  min-height: 32px;
+}
+
+/* Compact quick commands */
+.work-stage-content .work-shortcuts {
+  flex: 0 0 auto;
+  min-height: 38px;
+  margin-top: 6px;
+}
+
+/* Smaller laptop on short displays */
+@media (max-height: 760px) {
+  .work-stage-content .orbit-scene {
+    height: clamp(110px, 24vh, 180px);
+  }
+
+  .work-stage-content .work-console {
+    min-height: 140px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+  .work-stage-content .orbit-scene {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(110px, 25vh, 200px);
+  }
+
+  .work-stage-content .work-command-row {
+    gap: 6px;
+    padding: 5px 8px;
+  }
+}
+
+/* =====================================
+   LAPTOP SCREEN - TYPING ANIMATION
+===================================== */
+
+.work-stage-content .neon-laptop-container {
+  position: relative;
+}
+
+/* Cover the original static text area */
+.work-stage-content .laptop-typing-overlay {
+  position: absolute;
+
+  top: 25%;
+  left: 28%;
+  width: 44%;
+  height: 22%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* background: #010a04; */
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Animated welcome text */
+.work-stage-content .laptop-typing-text {
+  margin: 0;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(10px, 2.4vw, 30px);
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.work-stage-content .laptop-typing-cursor {
+  color: #00ff55;
+  animation: laptopCursorBlink 0.7s infinite;
+}
+
+@keyframes laptopCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Laptop display typing effect */
+
+.work-stage-content .neon-laptop-container {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* Text stays inside laptop screen */
+.work-stage-content .laptop-typing-overlay {
+  position: absolute;
+
+  top: 22%;
+  left: 25%;
+  width: 50%;
+  height: 28%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Responsive animated letters */
+.work-stage-content .laptop-typing-text {
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: clamp(9px, 4cqw, 34px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+
+  margin: 0;
+  width: 100%;
+  overflow-wrap: normal;
+}
+
+/* Blinking green cursor */
+.work-stage-content .laptop-typing-cursor {
+  color: #00ff55;
+  animation: laptopCursorBlink 0.7s infinite;
+}
+
+@keyframes laptopCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ===== ANIMATED WORKSPACE HEADING ===== */
+
+.work-stage-content .workspace-typewriter {
+  width: 100%;
+  text-align: center;
+  padding: 20px 10px 12px;
+}
+
+.work-stage-content .workspace-typewriter-kicker {
+  color: #78f5a4;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  min-height: 22px;
+  margin: 0 0 16px;
+}
+
+.work-stage-content .workspace-typewriter-title {
+  color: #ffffff;
+  font-size: clamp(28px, 4.5vw, 58px);
+  font-weight: 900;
+  line-height: 1.1;
+  min-height: 2.2em;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.work-stage-content .typewriter-cursor {
+  color: #42f782;
+  animation: workspaceCursorBlink 0.7s steps(1) infinite;
+}
+
+.work-stage-content .workspace-description {
+  color: #a1a1aa;
+  text-align: center;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+@keyframes workspaceCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Hide the old laptop scene if any remains */
+.work-stage-content .orbit-scene {
+  display: none;
+}
+
+/* =====================================
+   WORKSPACE FLOATING CODE ANIMATION
+===================================== */
+
+.work-stage-content .work-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Code animation stays behind heading */
+.work-stage-content .workspace-code-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Floating code particles */
+.work-stage-content .workspace-code-particle {
+  position: absolute;
+  bottom: -30px;
+
+  color: rgba(40, 255, 100, 0.48);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+
+  text-shadow: 0 0 8px rgba(0, 255, 80, 0.4);
+
+  animation-name: workspaceParticleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Bottom to top movement */
+@keyframes workspaceParticleRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  80% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-280px);
+    opacity: 0;
+  }
+}
+
+/* Keep welcome heading above code */
+.work-stage-content .workspace-typewriter {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep subtitle above particles */
+.work-stage-content .workspace-description {
+  position: relative;
+  z-index: 2;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .work-stage-content .workspace-code-particle {
+    animation: none;
+    opacity: 0.12;
+  }
+}
